@@ -229,12 +229,20 @@ if (typeof window.surepetconnectWidget !== 'object') {
 
     function onClick(w, action) {
       if (w.pending) return
-      if (CONFIRM[action] && !window.confirm(CONFIRM[action])) return
       var labels = {
         unlock: 'Chatière ouverte', lockIn: 'Sortie bloquée', lockOut: 'Entrée bloquée', lockAll: 'Chatière fermée',
         setInside: 'Position : dedans', setOutside: 'Position : dehors'
       }
-      send(w, action, labels[action] || action)
+      var go = function () { send(w, action, labels[action] || action) }
+      if (!CONFIRM[action]) return go()
+      // Boîte de confirmation de Jeedom ; celle du navigateur sur l'application mobile, qui ne l'a pas
+      if (window.jeeDialog && typeof jeeDialog.confirm === 'function') {
+        jeeDialog.confirm(CONFIRM[action], function (result) {
+          if (result && !w.pending) go()
+        })
+      } else if (window.confirm(CONFIRM[action])) {
+        go()
+      }
     }
 
     function onUpdate(_options) {

@@ -4,7 +4,7 @@
 
 Plugin [Jeedom](https://www.jeedom.com) pour les appareils connectés [Sure Petcare](https://www.surepetcare.com) reliés à un Hub : chatière Connect, Pet Door Connect et fontaine Felaqua Connect.
 
-**Version 0.1.0** · Jeedom 4.4 ou supérieur · Debian 12 · sans dépendance ni démon
+**Version 0.1.1** · Jeedom 4.4 ou supérieur · Debian 12 · sans dépendance ni démon
 
 > Projet communautaire, sans lien avec Sure Petcare ou Jeedom. Le plugin utilise l'API cloud de l'application Sure Petcare, qui n'est pas documentée publiquement (comme Home Assistant et surepy) : elle peut changer sans prévenir.
 
